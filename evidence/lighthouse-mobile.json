@@ -1,0 +1,47 @@
+{
+  "task": "Shiftline SaaS landing page",
+  "tool": "lighthouse",
+  "lighthouseVersion": "13.9.1",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "generatedAt": "2026-12-29T11:55:25.963Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "metrics": {
+        "performanceScore": 99,
+        "firstContentfulPaintMs": 1330.734,
+        "largestContentfulPaintMs": 1330.734,
+        "cumulativeLayoutShift": 0,
+        "totalBlockingTimeMs": 100,
+        "speedIndexMs": 1330.734
+      },
+      "results": {
+        "performance": true,
+        "cls": true,
+        "lcp": true,
+        "pass": true
+      }
+    }
+  ],
+  "chosenAttempt": 1,
+  "metrics": {
+    "performanceScore": 99,
+    "firstContentfulPaintMs": 1330.734,
+    "largestContentfulPaintMs": 1330.734,
+    "cumulativeLayoutShift": 0,
+    "totalBlockingTimeMs": 100,
+    "speedIndexMs": 1330.734
+  },
+  "thresholds": {
+    "performanceScore": 90,
+    "cumulativeLayoutShift": 0.1,
+    "largestContentfulPaintMs": 2500
+  },
+  "results": {
+    "performance": true,
+    "cls": true,
+    "lcp": true,
+    "pass": true
+  }
+}

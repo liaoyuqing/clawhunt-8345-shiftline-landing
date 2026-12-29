@@ -1,0 +1,6 @@
+# Dependencies and build output are restored by npm ci / npm run build.
+reference/node_modules/
+reference/dist/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

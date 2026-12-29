@@ -1,0 +1,19 @@
+build: exit=0, dist/index.html present
+chromium: chromium-1260/chrome-win64/chrome.exe (Playwright cache)
+PASS V1 [visual] 1440 / 820 / 390 三档视口均无横向滚动条，且没有可见元素越过右边界
+PASS V2 [visual] 正文与背景对比度全部 ≥ 4.5:1（1440 与 390 两档；FAQ 展开后复检）
+PASS V3 [visual] 每页恰有一个 h1，标题层级不跳级，且标题均非空
+PASS V4 [visual] 390px 下 Pricing 三张套餐卡与 ROI 三项结果完整落在视口内、无裁切可读
+PASS V5 [visual] 键盘 Tab 焦点环可见；390px 菜单打开时焦点困在菜单内，Esc 关闭并归还焦点到触发按钮
+PASS F1 [functional] 默认月付：Starter £24、Team £60、Venue £120，月付按钮 aria-pressed=true
+PASS F2 [functional] 切年付：Starter £20、Team £50、Venue £100 每月，按年 £240 / £600 / £1,200；切回月付恢复
+PASS F3 [functional] ROI 计算器：默认 20 人 £15 Team → £1,800 / £1,740 / £20,880；改 5 人 £12 Starter → £360 / £336 / £4,032；年付用年付月价
+PASS F4 [functional] FAQ 5 条可展开收起、每次只开一条，aria-expanded 与面板显隐同步
+PASS F5 [functional] Demo 表单：空提交三个字段报错并聚焦姓名；非法邮箱报格式错并聚焦邮箱；合法提交写 localStorage、显示 SL-2026-NNNN、清空表单，刷新后编号续增
+PASS Q1 [quantitative] npm run build 退出码 0，产出 dist/index.html 与带 hash 的 JS/CSS 资产
+PASS Q5 [quantitative] 对比表恰 6 行 × 3 套餐且每格为 ✓/—；checks.json 可逐条执行并输出 pass/fail 与失败原因
+PASS Q2 [quantitative] 全部检查流程中浏览器控制台 0 条 error、0 条 pageerror、0 条失败请求
+PASS Q3 [quantitative] Lighthouse 移动端预设：性能 ≥ 90、CLS < 0.1、LCP < 2.5 s
+PASS Q4 [quantitative] 首屏 JS gzip ≤ 140 KB，产物不含 react/vue/svelte/astro/solid/lit/preact/alpine/mithril/angular/qwik/ember/aurelia/backbone 运行时
+
+SUMMARY: 15/15 conditions passed; failed: none

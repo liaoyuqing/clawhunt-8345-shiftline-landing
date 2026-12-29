@@ -1,0 +1,68 @@
+{
+  "title": "Everything a small rota needs, without the spreadsheet",
+  "intro": "Shiftline replaces the Sunday-evening spreadsheet with one calm weekly view. Plan the rota, approve swaps and see wage cost while you do it.",
+  "cards": [
+    {
+      "id": "rota",
+      "icon": "rota",
+      "title": "Drag-and-drop rota builder",
+      "text": "Lay out a week in minutes. Move a shift, copy last week, and spot gaps before they become overtime."
+    },
+    {
+      "id": "swap",
+      "icon": "swap",
+      "title": "Shift-swap inbox",
+      "text": "Staff ask for a swap from a phone link; managers approve from one list. Every change is logged, so nobody argues about who agreed what."
+    },
+    {
+      "id": "cost",
+      "icon": "cost",
+      "title": "Live labour cost",
+      "text": "See wage cost as a share of forecast sales while you build the rota, not after payroll has run."
+    },
+    {
+      "id": "export",
+      "icon": "export",
+      "title": "Payroll CSV export",
+      "text": "Export hours, rates and role codes in the layout your payroll provider already expects."
+    }
+  ],
+  "comparison": [
+    {
+      "feature": "Drag-and-drop rota builder",
+      "starter": true,
+      "team": true,
+      "venue": true
+    },
+    {
+      "feature": "Shift-swap inbox",
+      "starter": true,
+      "team": true,
+      "venue": true
+    },
+    {
+      "feature": "Live labour cost tracker",
+      "starter": false,
+      "team": true,
+      "venue": true
+    },
+    {
+      "feature": "Payroll CSV export",
+      "starter": true,
+      "team": true,
+      "venue": true
+    },
+    {
+      "feature": "Labour budget alerts by shift",
+      "starter": false,
+      "team": false,
+      "venue": true
+    },
+    {
+      "feature": "Multi-department rotas",
+      "starter": false,
+      "team": false,
+      "venue": true
+    }
+  ]
+}

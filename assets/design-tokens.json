@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "name": "Shiftline design tokens",
+    "version": "1.0.0",
+    "owner": "Shiftline task package",
+    "updated": "2026-12-29"
+  },
+  "color": {
+    "ink": "#10231F",
+    "inkMuted": "#3F514C",
+    "bg": "#FAF7F2",
+    "surface": "#FFFFFF",
+    "surfaceTint": "#EEF5F2",
+    "primary": "#0F4C44",
+    "primaryStrong": "#0B3A34",
+    "onPrimary": "#FFFFFF",
+    "onPrimaryMuted": "#D8E8E3",
+    "accent": "#E9A13B",
+    "accentStrong": "#C77F19",
+    "onAccent": "#10231F",
+    "dark": "#10231F",
+    "onDark": "#F6F2EA",
+    "onDarkMuted": "#C7D2CD",
+    "border": "#DAD3C6",
+    "borderStrong": "#9AA8A2",
+    "success": "#17603F",
+    "error": "#A8231B",
+    "focusLight": "#0F4C44",
+    "focusDark": "#F4BE62",
+    "heroEyebrow": "#F4D39A",
+    "featuredNote": "#D8E8E3"
+  },
+  "font": {
+    "body": "'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif",
+    "display": "Georgia, 'Times New Roman', serif",
+    "size": {
+      "xs": "0.8125rem",
+      "sm": "0.9375rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.375rem",
+      "2xl": "1.75rem",
+      "3xl": "2.25rem",
+      "4xl": "3rem",
+      "5xl": "3.5rem"
+    },
+    "lineHeight": {
+      "tight": "1.15",
+      "heading": "1.2",
+      "body": "1.6"
+    }
+  },
+  "space": {
+    "1": "0.25rem",
+    "2": "0.5rem",
+    "3": "0.75rem",
+    "4": "1rem",
+    "5": "1.25rem",
+    "6": "1.5rem",
+    "8": "2rem",
+    "10": "2.5rem",
+    "12": "3rem",
+    "16": "4rem",
+    "20": "5rem"
+  },
+  "radius": {
+    "sm": "8px",
+    "md": "14px",
+    "lg": "22px",
+    "pill": "999px"
+  },
+  "shadow": {
+    "card": "0 1px 2px rgba(16,35,31,0.06), 0 14px 34px rgba(16,35,31,0.08)",
+    "panel": "0 24px 60px rgba(16,35,31,0.24)"
+  },
+  "layout": {
+    "maxWidth": "1120px",
+    "gutterDesktop": "32px",
+    "gutterMobile": "20px",
+    "headerHeight": "68px"
+  },
+  "breakpoint": {
+    "desktopNav": "900px",
+    "tablet": "820px",
+    "mobile": "600px"
+  },
+  "focusRing": {
+    "width": "3px",
+    "offset": "2px",
+    "style": "solid"
+  },
+  "motion": {
+    "duration": "160ms",
+    "easing": "ease-out"
+  }
+}

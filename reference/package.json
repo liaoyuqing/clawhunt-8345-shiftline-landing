@@ -1,0 +1,28 @@
+{
+  "name": "shiftline-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reference implementation for the Shiftline SaaS landing-page visual-coding task.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "node checks/run-checks.mjs",
+    "check:lighthouse": "node checks/run-lighthouse.mjs",
+    "verify": "npm run typecheck && npm run test && npm run build && npm run check:lighthouse && npm run check",
+    "test:log": "vitest run --reporter=verbose"
+  },
+  "dependencies": {
+    "hyperapp": "2.0.22"
+  },
+  "devDependencies": {
+    "lighthouse": "13.9.1",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
+}

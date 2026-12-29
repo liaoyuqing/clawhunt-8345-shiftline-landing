@@ -1,0 +1,975 @@
+{
+  "task": "Shiftline SaaS landing page (visual coding)",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-29T11:56:05.979Z",
+  "node": "v22.22.2",
+  "browser": "chrome.exe",
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "failedIds": []
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "category": "visual",
+      "title": "1440 / 820 / 390 三档视口均无横向滚动条，且没有可见元素越过右边界",
+      "titleEn": "No horizontal page scrolling at 1440, 820 and 390 px, and no visible element crosses the right edge",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "document scrollWidth 1440 <= innerWidth 1440 at 1440px",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "body scrollWidth 1440 <= innerWidth 1440 at 1440px",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "no visible element extends past the right edge at 1440px",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "document scrollWidth 820 <= innerWidth 820 at 820px",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "body scrollWidth 820 <= innerWidth 820 at 820px",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "no visible element extends past the right edge at 820px",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "document scrollWidth 390 <= innerWidth 390 at 390px",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "body scrollWidth 390 <= innerWidth 390 at 390px",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "no visible element extends past the right edge at 390px",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "category": "visual",
+      "title": "正文与背景对比度全部 ≥ 4.5:1（1440 与 390 两档；FAQ 展开后复检）",
+      "titleEn": "Every visible text colour reaches at least 4.5:1 contrast at 1440 and 390 px, including an opened FAQ answer",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "contrast audit sampled a meaningful number of text elements at 1440px",
+          "ok": true,
+          "info": "sampled 191"
+        },
+        {
+          "label": "lowest text contrast at 1440px is >= 4.5:1 (min 6.39)",
+          "ok": true,
+          "info": "[{\"ratio\":6.39,\"fontSize\":12,\"weight\":700,\"largeText\":false,\"text\":\"2 swaps to review\",\"element\":\"span.chip.chip-warn\"},{\"ratio\":6.84,\"fontSize\":13,\"weight\":700,\"largeText\":false,\"text\":\"ROTA PLANNING FOR INDEPENDENT HOSPITALITY\",\"element\":\"p.eyebrow\"},{\"ratio\":6.84,\"fontSize\":13,\"weight\":700,\"largeText\":false,\"text\":\"Demo\",\"element\":\"p.section-kicker\"},{\"ratio\":7.51,\"fontSize\":15,\"weight\":700,\"largeText\":false,\"text\":\"Book a demo\",\"element\":\"a.button.button-accent\"},{\"ratio\":7.51,\"fontSize\":12,\"weight\":700,\"largeText\":false,\"text\":\"Most popular\",\"element\":\"p.plan-badge\"}]"
+        },
+        {
+          "label": "no text element below 4.5:1 at 1440px",
+          "ok": true,
+          "info": "[]"
+        },
+        {
+          "label": "contrast audit sampled a meaningful number of text elements at 390px",
+          "ok": true,
+          "info": "sampled 186"
+        },
+        {
+          "label": "lowest text contrast at 390px is >= 4.5:1 (min 6.39)",
+          "ok": true,
+          "info": "[{\"ratio\":6.39,\"fontSize\":12,\"weight\":700,\"largeText\":false,\"text\":\"2 swaps to review\",\"element\":\"span.chip.chip-warn\"},{\"ratio\":6.84,\"fontSize\":13,\"weight\":700,\"largeText\":false,\"text\":\"ROTA PLANNING FOR INDEPENDENT HOSPITALITY\",\"element\":\"p.eyebrow\"},{\"ratio\":6.84,\"fontSize\":13,\"weight\":700,\"largeText\":false,\"text\":\"Demo\",\"element\":\"p.section-kicker\"},{\"ratio\":7.51,\"fontSize\":15,\"weight\":700,\"largeText\":false,\"text\":\"Book a demo\",\"element\":\"a.button.button-accent\"},{\"ratio\":7.51,\"fontSize\":12,\"weight\":700,\"largeText\":false,\"text\":\"Most popular\",\"element\":\"p.plan-badge\"}]"
+        },
+        {
+          "label": "no text element below 4.5:1 at 390px",
+          "ok": true,
+          "info": "[]"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "category": "visual",
+      "title": "每页恰有一个 h1，标题层级不跳级，且标题均非空",
+      "titleEn": "Exactly one h1 per page, heading levels never skip downward, no empty headings",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "exactly one h1 on the page",
+          "ok": true,
+          "info": "h1 count 1"
+        },
+        {
+          "label": "heading levels never skip downward",
+          "ok": true,
+          "info": "[]"
+        },
+        {
+          "label": "no empty headings",
+          "ok": true,
+          "info": "0"
+        },
+        {
+          "label": "page uses a real heading outline",
+          "ok": true,
+          "info": "headings 22"
+        },
+        {
+          "label": "heading outline matches the reference",
+          "ok": true,
+          "info": "1,2,3,3,3,3,2,3,3,3,3,2,2,2,3,3,3,3,3,2,2,2"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "category": "visual",
+      "title": "390px 下 Pricing 三张套餐卡与 ROI 三项结果完整落在视口内、无裁切可读",
+      "titleEn": "At 390 px all three pricing cards and all three ROI result tiles fit the viewport width with no clipped text",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "pricing cards and ROI results fit 390px with no clipping",
+          "ok": true,
+          "info": "[]"
+        },
+        {
+          "label": "all expected pricing and ROI elements were measured",
+          "ok": true,
+          "info": "visible 12"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "category": "visual",
+      "title": "键盘 Tab 焦点环可见；390px 菜单打开时焦点困在菜单内，Esc 关闭并归还焦点到触发按钮",
+      "titleEn": "Keyboard focus ring is visible; at 390 px the open menu traps focus and Escape closes it and returns focus to the toggle",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "Tab stop 1 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"Skip to main content\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(15, 76, 68)\",\"contrast\":9.19}"
+        },
+        {
+          "label": "Tab stop 2 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"Shiftline\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(16, 35, 31)\",\"contrast\":15.33}"
+        },
+        {
+          "label": "Tab stop 3 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"Features\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(15, 76, 68)\",\"contrast\":9.19}"
+        },
+        {
+          "label": "Tab stop 4 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"Pricing\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(15, 76, 68)\",\"contrast\":9.19}"
+        },
+        {
+          "label": "Tab stop 5 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"ROI calculator\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(15, 76, 68)\",\"contrast\":9.19}"
+        },
+        {
+          "label": "Tab stop 6 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"Customers\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(15, 76, 68)\",\"contrast\":9.19}"
+        },
+        {
+          "label": "Tab stop 7 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"FAQ\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(15, 76, 68)\",\"contrast\":9.19}"
+        },
+        {
+          "label": "Tab stop 8 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"Book a demo\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(15, 76, 68)\",\"contrast\":9.19}"
+        },
+        {
+          "label": "Tab stop 9 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"Book a demo\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(244, 190, 98)\",\"contrast\":5.8}"
+        },
+        {
+          "label": "Tab stop 10 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"See pricing\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(244, 190, 98)\",\"contrast\":5.8}"
+        },
+        {
+          "label": "Tab stop 11 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"button\",\"id\":\"\",\"text\":\"Monthly\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(15, 76, 68)\",\"contrast\":8.88}"
+        },
+        {
+          "label": "Tab stop 12 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"button\",\"id\":\"\",\"text\":\"Annual\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(15, 76, 68)\",\"contrast\":8.88}"
+        },
+        {
+          "label": "Tab stop 13 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"Choose Starter\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(15, 76, 68)\",\"contrast\":9.19}"
+        },
+        {
+          "label": "Tab stop 14 has a visible focus ring",
+          "ok": true,
+          "info": "{\"tag\":\"a\",\"id\":\"\",\"text\":\"Choose Team\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"outlineColor\":\"rgb(244, 190, 98)\",\"contrast\":5.8}"
+        },
+        {
+          "label": "all 14 desktop Tab stops show a visible ring",
+          "ok": true,
+          "info": "14"
+        },
+        {
+          "label": "mobile menu panel is visible after opening",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "Shift+Tab on the toggle wraps to the last menu link",
+          "ok": true,
+          "info": "#demo"
+        },
+        {
+          "label": "Tab on the last menu link wraps back to the toggle",
+          "ok": true,
+          "info": "menu-toggle"
+        },
+        {
+          "label": "8 further Tab presses stay inside the open menu",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "Escape returns focus to the menu toggle",
+          "ok": true,
+          "info": "{\"id\":\"menu-toggle\",\"expanded\":\"false\",\"navVisible\":false}"
+        },
+        {
+          "label": "Escape closes the menu and hides the panel",
+          "ok": true,
+          "info": "{\"id\":\"menu-toggle\",\"expanded\":\"false\",\"navVisible\":false}"
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "category": "functional",
+      "title": "默认月付：Starter £24、Team £60、Venue £120，月付按钮 aria-pressed=true",
+      "titleEn": "Default monthly billing shows Starter £24, Team £60, Venue £120 with Monthly pressed",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "Monthly is aria-pressed=true by default",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "Annual is aria-pressed=false by default",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "monthly price for starter is £24",
+          "ok": true,
+          "info": "£24"
+        },
+        {
+          "label": "monthly billing note for starter",
+          "ok": true,
+          "info": "Billed monthly"
+        },
+        {
+          "label": "monthly price for team is £60",
+          "ok": true,
+          "info": "£60"
+        },
+        {
+          "label": "monthly billing note for team",
+          "ok": true,
+          "info": "Billed monthly"
+        },
+        {
+          "label": "monthly price for venue is £120",
+          "ok": true,
+          "info": "£120"
+        },
+        {
+          "label": "monthly billing note for venue",
+          "ok": true,
+          "info": "Billed monthly"
+        },
+        {
+          "label": "exactly three plan cards",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "Team is the highlighted plan",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "category": "functional",
+      "title": "切年付：Starter £20、Team £50、Venue £100 每月，按年 £240 / £600 / £1,200；切回月付恢复",
+      "titleEn": "Annual billing shows £20 / £50 / £100 per month with £240 / £600 / £1,200 billed yearly; switching back restores monthly",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "annual price per month for starter is £20",
+          "ok": true,
+          "info": "£20"
+        },
+        {
+          "label": "annual price per month for team is £50",
+          "ok": true,
+          "info": "£50"
+        },
+        {
+          "label": "annual price per month for venue is £100",
+          "ok": true,
+          "info": "£100"
+        },
+        {
+          "label": "annual note for starter is £240 billed once a year",
+          "ok": true,
+          "info": "£240 billed once a year"
+        },
+        {
+          "label": "annual note for team is £600 billed once a year",
+          "ok": true,
+          "info": "£600 billed once a year"
+        },
+        {
+          "label": "annual note for venue is £1,200 billed once a year",
+          "ok": true,
+          "info": "£1,200 billed once a year"
+        },
+        {
+          "label": "Annual is aria-pressed=true after switching",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "Monthly is aria-pressed=false after switching",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "switching back restores monthly prices",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "switching back restores the monthly note",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "category": "functional",
+      "title": "ROI 计算器：默认 20 人 £15 Team → £1,800 / £1,740 / £20,880；改 5 人 £12 Starter → £360 / £336 / £4,032；年付用年付月价",
+      "titleEn": "ROI calculator: default 20 staff £15 Team gives £1,800 / £1,740 / £20,880; 5 staff £12 Starter gives £360 / £336 / £4,032; annual billing uses the annual monthly price",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "staff slider starts at 20",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "wage slider starts at 15",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "plan select starts at Team",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "slider readouts match the initial values",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "default ROI roi-monthly-saved is £1,800",
+          "ok": true,
+          "info": "£1,800"
+        },
+        {
+          "label": "default ROI roi-monthly-net is £1,740",
+          "ok": true,
+          "info": "£1,740"
+        },
+        {
+          "label": "default ROI roi-annual-net is £20,880",
+          "ok": true,
+          "info": "£20,880"
+        },
+        {
+          "label": "slider readouts follow the new values",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "5 staff £12 Starter roi-monthly-saved is £360",
+          "ok": true,
+          "info": "£360"
+        },
+        {
+          "label": "5 staff £12 Starter roi-monthly-net is £336",
+          "ok": true,
+          "info": "£336"
+        },
+        {
+          "label": "5 staff £12 Starter roi-annual-net is £4,032",
+          "ok": true,
+          "info": "£4,032"
+        },
+        {
+          "label": "annual billing uses the annual monthly price (£50) in the net saving",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "monthly billing restores the £20,880 annual net",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "category": "functional",
+      "title": "FAQ 5 条可展开收起、每次只开一条，aria-expanded 与面板显隐同步",
+      "titleEn": "Five FAQ items open and close, one at a time, with aria-expanded matching panel visibility",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "there are exactly five FAQ buttons",
+          "ok": true,
+          "info": "5"
+        },
+        {
+          "label": "FAQ device starts closed",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ device panel starts hidden",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ device aria-controls points to its panel",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ import starts closed",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ import panel starts hidden",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ import aria-controls points to its panel",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ swap starts closed",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ swap panel starts hidden",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ swap aria-controls points to its panel",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ cost starts closed",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ cost panel starts hidden",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ cost aria-controls points to its panel",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ payments starts closed",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ payments panel starts hidden",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ payments aria-controls points to its panel",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "first FAQ answer becomes visible",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "first FAQ answer has content",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ import stays closed while the first is open",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ swap stays closed while the first is open",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ cost stays closed while the first is open",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "FAQ payments stays closed while the first is open",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "opening the second FAQ closes the first",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "first FAQ panel hides when the second opens",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "second FAQ panel is visible",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "clicking an open FAQ closes it",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "category": "functional",
+      "title": "Demo 表单：空提交三个字段报错并聚焦姓名；非法邮箱报格式错并聚焦邮箱；合法提交写 localStorage、显示 SL-2026-NNNN、清空表单，刷新后编号续增",
+      "titleEn": "Demo form: empty submit flags all three fields and focuses name; malformed email flags email and focuses it; a valid submit writes localStorage, shows SL-2026-NNNN, clears the form, and numbering continues after reload",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "empty name error is shown",
+          "ok": true,
+          "info": "Enter your name."
+        },
+        {
+          "label": "empty email error is shown",
+          "ok": true,
+          "info": "Enter your work email."
+        },
+        {
+          "label": "missing team-size error is shown",
+          "ok": true,
+          "info": "Choose your team size."
+        },
+        {
+          "label": "name is aria-invalid=true after an empty submit",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "email is aria-invalid=true after an empty submit",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "teamSize is aria-invalid=true after an empty submit",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "empty submit moves focus to the name field",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "name error disappears once the name is valid",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "team-size error disappears once a size is chosen",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "email is aria-invalid=true for a malformed address",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "email is described by its error message",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "malformed email moves focus to the email field",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "no success panel while the email is invalid",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "first reference is SL-2026-0001",
+          "ok": true,
+          "info": "SL-2026-0001"
+        },
+        {
+          "label": "reference matches SL-2026-NNNN",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "localStorage shiftline-demo holds one record",
+          "ok": true,
+          "info": "[{\"id\":\"SL-2026-0001\",\"name\":\"Maya Patel\",\"email\":\"maya@copperkettle.example\",\"teamSize\":\"11-30\",\"submittedAt\":\"2026-12-29T11:56:04.805Z\"}]"
+        },
+        {
+          "label": "stored record has id, trimmed name, email, teamSize and submittedAt",
+          "ok": true,
+          "info": "[{\"id\":\"SL-2026-0001\",\"name\":\"Maya Patel\",\"email\":\"maya@copperkettle.example\",\"teamSize\":\"11-30\",\"submittedAt\":\"2026-12-29T11:56:04.805Z\"}]"
+        },
+        {
+          "label": "form fields are cleared after a valid submit",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "focus lands on the success panel",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "Send another request focuses the name field",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "second reference is SL-2026-0002",
+          "ok": true,
+          "info": "SL-2026-0002"
+        },
+        {
+          "label": "the success panel is gone after a reload",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "after a reload the reference continues at SL-2026-0003",
+          "ok": true,
+          "info": "SL-2026-0003"
+        },
+        {
+          "label": "localStorage holds three records after the reload",
+          "ok": true,
+          "info": "[{\"id\":\"SL-2026-0001\",\"name\":\"Maya Patel\",\"email\":\"maya@copperkettle.example\",\"teamSize\":\"11-30\",\"submittedAt\":\"2026-12-29T11:56:04.805Z\"},{\"id\":\"SL-2026-0002\",\"name\":\"Sam Okafor\",\"email\":\"sam@rowanrye.example\",\"teamSize\":\"31+\",\"submittedAt\":\"2026-12-29T11:56:05.287Z\"},{\"id\":\"SL-2026-0003\",\"name\":\"Elin Morgan\",\"email\":\"elin@harbourhouse.example\",\"teamSize\":\"1-10\",\"submittedAt\":\"2026-12-29T11:56:05.483Z\"}]"
+        }
+      ]
+    },
+    {
+      "id": "Q1",
+      "category": "quantitative",
+      "title": "npm run build 退出码 0，产出 dist/index.html 与带 hash 的 JS/CSS 资产",
+      "titleEn": "npm run build exits 0 and produces dist/index.html plus hashed JS/CSS assets",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "npm run build exit code is 0",
+          "ok": true,
+          "info": "exit 0 :: 0.50 kB\ndist/assets/style-BkJpFl34.css  17.88 kB │ gzip:  4.18 kB\ndist/assets/index-D87Yh6rh.js   29.41 kB │ gzip: 10.45 kB\n✓ built in 588ms\nnpm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+        },
+        {
+          "label": "build ran tsc --noEmit",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "build ran vite build",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "vite reported a finished build",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "dist/index.html exists",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "at least one dist/assets/*.js exists",
+          "ok": true,
+          "info": "index-D87Yh6rh.js, style-BkJpFl34.css"
+        },
+        {
+          "label": "at least one dist/assets/*.css exists",
+          "ok": true,
+          "info": "index-D87Yh6rh.js, style-BkJpFl34.css"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "category": "quantitative",
+      "title": "全部检查流程中浏览器控制台 0 条 error、0 条 pageerror、0 条失败请求",
+      "titleEn": "Zero console errors, page errors and failed requests across every check flow",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "zero console errors, page errors and failed requests across all flows",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "zero console.error messages",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "zero uncaught page errors",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "zero failed requests",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "category": "quantitative",
+      "title": "Lighthouse 移动端预设：性能 ≥ 90、CLS < 0.1、LCP < 2.5 s",
+      "titleEn": "Lighthouse mobile preset: performance >= 90, CLS < 0.1, LCP < 2.5 s",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "evidence/lighthouse-mobile.json exists (run npm run check:lighthouse)",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "report was produced by Lighthouse",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "report used the mobile form factor",
+          "ok": true,
+          "info": "mobile"
+        },
+        {
+          "label": "attempts[] records between one and three Lighthouse runs",
+          "ok": true,
+          "info": "1"
+        },
+        {
+          "label": "chosenAttempt points at a recorded attempt",
+          "ok": true,
+          "info": "1"
+        },
+        {
+          "label": "performance score >= 90",
+          "ok": true,
+          "info": "99"
+        },
+        {
+          "label": "CLS < 0.1",
+          "ok": true,
+          "info": "0"
+        },
+        {
+          "label": "LCP < 2500 ms",
+          "ok": true,
+          "info": "1330.734"
+        },
+        {
+          "label": "recorded results.pass is true",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "category": "quantitative",
+      "title": "首屏 JS gzip ≤ 140 KB，产物不含 react/vue/svelte/astro/solid/lit/preact/alpine/mithril/angular/qwik/ember/aurelia/backbone 运行时",
+      "titleEn": "First-screen JS is <= 140 KB gzipped and the bundle contains none of the listed UI runtimes",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "dist/index.html references at least one module script",
+          "ok": true,
+          "info": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"theme-color\" content=\"#0F4C44\" />\n    <meta\n      name=\"description\"\n      content=\"Plan the rota, approve shift swaps and see labour cost as you go. Shiftline is built for restaurants, guesthouses and hotels with 5 to 100 staff.\"\n    />\n"
+        },
+        {
+          "label": "referenced JS exists: assets/index-D87Yh6rh.js",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "first-screen JS gzip 10449 bytes <= 143360",
+          "ok": true,
+          "info": "[{\"file\":\"assets/index-D87Yh6rh.js\",\"rawBytes\":29409,\"gzipBytes\":10449}]"
+        },
+        {
+          "label": "no forbidden UI runtime signature in the first-screen JS",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "checks.json lists all 14 forbidden runtimes",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "category": "quantitative",
+      "title": "对比表恰 6 行 × 3 套餐且每格为 ✓/—；checks.json 可逐条执行并输出 pass/fail 与失败原因",
+      "titleEn": "Comparison table has exactly 6 rows x 3 plan cells, each check mark is check or dash; checks.json runs each condition and reports pass/fail with a reason",
+      "status": "pass",
+      "reason": "",
+      "details": [
+        {
+          "label": "comparison table exists",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "table headers are Feature / Starter / Team / Venue",
+          "ok": true,
+          "info": "[\"Feature\",\"Starter\",\"Team\",\"Venue\"]"
+        },
+        {
+          "label": "comparison table has exactly 6 body rows",
+          "ok": true,
+          "info": "6"
+        },
+        {
+          "label": "each of the 6 rows has exactly 3 plan cells",
+          "ok": true,
+          "info": "[[\"✓\",\"✓\",\"✓\"],[\"✓\",\"✓\",\"✓\"],[\"—\",\"✓\",\"✓\"],[\"✓\",\"✓\",\"✓\"],[\"—\",\"—\",\"✓\"],[\"—\",\"—\",\"✓\"]]"
+        },
+        {
+          "label": "every plan cell is exactly ✓ or —",
+          "ok": true,
+          "info": "[\"✓\",\"✓\",\"✓\",\"✓\",\"✓\",\"✓\",\"—\",\"✓\",\"✓\",\"✓\",\"✓\",\"✓\",\"—\",\"—\",\"✓\",\"—\",\"—\",\"✓\"]"
+        },
+        {
+          "label": "table shows both included and excluded marks",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "checks.json defines exactly 15 conditions",
+          "ok": true,
+          "info": "15"
+        },
+        {
+          "label": "checks.json has 5 visual, 5 functional and 5 quantitative conditions",
+          "ok": true,
+          "info": "{\"visual\":5,\"functional\":5,\"quantitative\":5}"
+        },
+        {
+          "label": "condition ids are unique",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "every condition has id/category/type/title/assertions/evidence and type yes_no",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "label": "checks.json declares a 15-point yes/no scoring rule",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    }
+  ]
+}

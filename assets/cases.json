@@ -1,0 +1,38 @@
+{
+  "disclaimer": "Illustrative stories: the businesses, people and figures below are fictional.",
+  "cases": [
+    {
+      "id": "copper-kettle",
+      "name": "The Copper Kettle",
+      "kind": "12-room guesthouse",
+      "place": "Bath",
+      "quote": "We used to rebuild the rota every Sunday evening. Now it takes twenty minutes and the wage bill is visible before we publish it.",
+      "author": "Maya Patel",
+      "role": "Owner",
+      "stat": "6.5 hrs",
+      "statLabel": "saved each week on rota planning"
+    },
+    {
+      "id": "rowan-rye",
+      "name": "Rowan & Rye",
+      "kind": "28-cover bistro",
+      "place": "Edinburgh",
+      "quote": "Swaps used to happen in a group chat and get lost. The swap inbox means I approve once and the rota is right.",
+      "author": "Callum Reid",
+      "role": "General manager",
+      "stat": "92%",
+      "statLabel": "of swaps approved within a day"
+    },
+    {
+      "id": "harbour-house",
+      "name": "Harbour House",
+      "kind": "34-room hotel",
+      "place": "St Ives",
+      "quote": "Three departments, one rota. We can finally see the whole building's labour cost in one place.",
+      "author": "Elin Morgan",
+      "role": "Operations lead",
+      "stat": "£9.4k",
+      "statLabel": "labour cost recovered in the first year"
+    }
+  ]
+}

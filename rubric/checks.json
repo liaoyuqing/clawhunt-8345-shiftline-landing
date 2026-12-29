@@ -1,0 +1,507 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "Shiftline SaaS landing page (visual coding)",
+  "package": "shiftline-task",
+  "rubricDoc": "rubric/rubric.md",
+  "runner": "reference/checks/run-checks.mjs",
+  "lighthouseRunner": "reference/checks/run-lighthouse.mjs",
+  "commands": {
+    "install": "cd reference && npm ci",
+    "unitTests": "cd reference && npm test",
+    "build": "cd reference && npm run build",
+    "visualFunctional": "cd reference && npm run check",
+    "lighthouse": "cd reference && npm run check:lighthouse",
+    "full": "cd reference && npm run check:lighthouse && npm run verify"
+  },
+  "outputs": [
+    "evidence/checks-results.json",
+    "evidence/check-log.txt",
+    "evidence/lighthouse-mobile.json",
+    "evidence/build.log",
+    "evidence/unit-tests.log",
+    "evidence/screenshots/"
+  ],
+  "scoring": {
+    "eachCondition": "1 = yes (pass), 0 = no (fail); no partial credit",
+    "total": 15
+  },
+  "conditions": [
+    {
+      "id": "V1",
+      "category": "visual",
+      "type": "yes_no",
+      "title": {
+        "zh": "1440 / 820 / 390 三档视口均无横向滚动条，且没有可见元素越过右边界",
+        "en": "No horizontal page scrolling at 1440, 820 and 390 px, and no visible element crosses the right edge"
+      },
+      "assertions": [
+        {
+          "kind": "viewport_overflow",
+          "viewports": [
+            1440,
+            820,
+            390
+          ],
+          "maxOverflowPx": 0,
+          "expected": "documentElement.scrollWidth <= innerWidth, body.scrollWidth <= innerWidth, and zero visible elements with rect.right > innerWidth + 1 at every viewport"
+        }
+      ],
+      "evidence": [
+        "evidence/screenshots/home-1440.png",
+        "evidence/screenshots/home-820.png",
+        "evidence/screenshots/home-390.png"
+      ]
+    },
+    {
+      "id": "V2",
+      "category": "visual",
+      "type": "yes_no",
+      "title": {
+        "zh": "正文与背景对比度全部 ≥ 4.5:1（1440 与 390 两档；FAQ 展开后复检）",
+        "en": "Every visible text colour reaches at least 4.5:1 contrast at 1440 and 390 px, including an opened FAQ answer"
+      },
+      "assertions": [
+        {
+          "kind": "text_contrast",
+          "viewports": [
+            1440,
+            390
+          ],
+          "minRatio": 4.5,
+          "sample": "body * elements with a direct text node, visible, computed colour over the nearest opaque ancestor background, including a pressed FAQ button state at 1440",
+          "expected": "zero text elements below 4.5:1 and minRatio >= 4.5 at both viewports"
+        }
+      ],
+      "evidence": [
+        "evidence/checks-results.json (V2 details)"
+      ]
+    },
+    {
+      "id": "V3",
+      "category": "visual",
+      "type": "yes_no",
+      "title": {
+        "zh": "每页恰有一个 h1，标题层级不跳级，且标题均非空",
+        "en": "Exactly one h1 per page, heading levels never skip downward, no empty headings"
+      },
+      "assertions": [
+        {
+          "kind": "heading_outline",
+          "expectedOneH1": true,
+          "maxSkippedLevels": 0,
+          "expected": "h1 count == 1; for the document-order heading list, level[i] <= level[i-1] + 1; every heading has non-empty text"
+        }
+      ],
+      "evidence": [
+        "evidence/checks-results.json (V3 details)"
+      ]
+    },
+    {
+      "id": "V4",
+      "category": "visual",
+      "type": "yes_no",
+      "title": {
+        "zh": "390px 下 Pricing 三张套餐卡与 ROI 三项结果完整落在视口内、无裁切可读",
+        "en": "At 390 px all three pricing cards and all three ROI result tiles fit the viewport width with no clipped text"
+      },
+      "assertions": [
+        {
+          "kind": "mobile_readability",
+          "viewport": 390,
+          "selectors": [
+            "[data-testid^='plan-card-']",
+            "[data-testid^='plan-price-']",
+            "[data-testid^='plan-note-']",
+            "[data-testid^='roi-monthly-']",
+            "[data-testid^='roi-annual-']"
+          ],
+          "minFontPx": {
+            "[data-testid^='plan-card-']": 0,
+            "[data-testid^='plan-price-']": 24,
+            "[data-testid^='plan-note-']": 12,
+            "[data-testid^='roi-monthly-']": 12,
+            "[data-testid^='roi-annual-']": 12
+          },
+          "expected": "each matched element is visible, rect.left >= -1 and rect.right <= viewportWidth + 1, scrollWidth <= clientWidth + 1, price font-size >= 24px, supporting text >= 12px"
+        }
+      ],
+      "evidence": [
+        "evidence/screenshots/home-390.png",
+        "evidence/screenshots/pricing-390.png",
+        "evidence/screenshots/roi-390.png"
+      ]
+    },
+    {
+      "id": "V5",
+      "category": "visual",
+      "type": "yes_no",
+      "title": {
+        "zh": "键盘 Tab 焦点环可见；390px 菜单打开时焦点困在菜单内，Esc 关闭并归还焦点到触发按钮",
+        "en": "Keyboard focus ring is visible; at 390 px the open menu traps focus and Escape closes it and returns focus to the toggle"
+      },
+      "assertions": [
+        {
+          "kind": "focus_ring",
+          "viewport": 1440,
+          "firstStops": 14,
+          "minOutlinePx": 2,
+          "minContrast": 3,
+          "expected": "for the first 14 Tab stops: outline-style: solid, outline-width >= 2px, outline colour contrasts >= 3:1 with the element's surrounding background"
+        },
+        {
+          "kind": "menu_focus_trap",
+          "viewport": 390,
+          "expected": "after opening: aria-expanded=true and nav visible; Shift+Tab on the toggle wraps to the last link (#demo); Tab on the last link wraps to the toggle; 8 further Tabs stay inside toggle + nav; Escape sets aria-expanded=false, hides the nav and leaves focus on #menu-toggle"
+        }
+      ],
+      "evidence": [
+        "evidence/screenshots/mobile-menu-390.png",
+        "evidence/checks-results.json (V5 details)"
+      ]
+    },
+    {
+      "id": "F1",
+      "category": "functional",
+      "type": "yes_no",
+      "title": {
+        "zh": "默认月付：Starter £24、Team £60、Venue £120，月付按钮 aria-pressed=true",
+        "en": "Default monthly billing shows Starter £24, Team £60, Venue £120 with Monthly pressed"
+      },
+      "assertions": [
+        {
+          "kind": "pricing_toggle",
+          "state": "monthly",
+          "expectedPrices": {
+            "starter": "£24",
+            "team": "£60",
+            "venue": "£120"
+          },
+          "expectedNotes": {
+            "starter": "Billed monthly",
+            "team": "Billed monthly",
+            "venue": "Billed monthly"
+          },
+          "expectedPressed": {
+            "monthly": "true",
+            "annual": "false"
+          }
+        }
+      ],
+      "evidence": [
+        "evidence/checks-results.json (F1 details)"
+      ]
+    },
+    {
+      "id": "F2",
+      "category": "functional",
+      "type": "yes_no",
+      "title": {
+        "zh": "切年付：Starter £20、Team £50、Venue £100 每月，按年 £240 / £600 / £1,200；切回月付恢复",
+        "en": "Annual billing shows £20 / £50 / £100 per month with £240 / £600 / £1,200 billed yearly; switching back restores monthly"
+      },
+      "assertions": [
+        {
+          "kind": "pricing_toggle",
+          "state": "annual",
+          "expectedPrices": {
+            "starter": "£20",
+            "team": "£50",
+            "venue": "£100"
+          },
+          "expectedNotes": {
+            "starter": "£240 billed once a year",
+            "team": "£600 billed once a year",
+            "venue": "£1,200 billed once a year"
+          },
+          "expectedPressed": {
+            "monthly": "false",
+            "annual": "true"
+          },
+          "thenBackToMonthly": {
+            "expectedPrices": {
+              "starter": "£24",
+              "team": "£60",
+              "venue": "£120"
+            }
+          }
+        }
+      ],
+      "evidence": [
+        "evidence/screenshots/pricing-annual-1440.png",
+        "evidence/checks-results.json (F2 details)"
+      ]
+    },
+    {
+      "id": "F3",
+      "category": "functional",
+      "type": "yes_no",
+      "title": {
+        "zh": "ROI 计算器：默认 20 人 £15 Team → £1,800 / £1,740 / £20,880；改 5 人 £12 Starter → £360 / £336 / £4,032；年付用年付月价",
+        "en": "ROI calculator: default 20 staff £15 Team gives £1,800 / £1,740 / £20,880; 5 staff £12 Starter gives £360 / £336 / £4,032; annual billing uses the annual monthly price"
+      },
+      "assertions": [
+        {
+          "kind": "roi_calculator",
+          "defaults": {
+            "staff": "20",
+            "wage": "15",
+            "plan": "team",
+            "monthlySaved": "£1,800",
+            "monthlyNet": "£1,740",
+            "annualNet": "£20,880"
+          },
+          "custom": {
+            "staff": "5",
+            "wage": "12",
+            "plan": "starter",
+            "monthlySaved": "£360",
+            "monthlyNet": "£336",
+            "annualNet": "£4,032"
+          },
+          "annualExtra": {
+            "billing": "annual",
+            "staff": "20",
+            "wage": "15",
+            "plan": "team",
+            "monthlySaved": "£1,800",
+            "monthlyNet": "£1,750",
+            "annualNet": "£21,000"
+          }
+        }
+      ],
+      "evidence": [
+        "evidence/screenshots/roi-default-1440.png",
+        "evidence/screenshots/roi-custom-1440.png",
+        "evidence/checks-results.json (F3 details)"
+      ]
+    },
+    {
+      "id": "F4",
+      "category": "functional",
+      "type": "yes_no",
+      "title": {
+        "zh": "FAQ 5 条可展开收起、每次只开一条，aria-expanded 与面板显隐同步",
+        "en": "Five FAQ items open and close, one at a time, with aria-expanded matching panel visibility"
+      },
+      "assertions": [
+        {
+          "kind": "faq_accordion",
+          "expectedCount": 5,
+          "expectedInitialOpen": 0,
+          "expectedOpen": 1,
+          "expectedAfterOpenSecond": 1,
+          "expectedAfterClose": 0
+        }
+      ],
+      "evidence": [
+        "evidence/screenshots/faq-open-1440.png",
+        "evidence/checks-results.json (F4 details)"
+      ]
+    },
+    {
+      "id": "F5",
+      "category": "functional",
+      "type": "yes_no",
+      "title": {
+        "zh": "Demo 表单：空提交三个字段报错并聚焦姓名；非法邮箱报格式错并聚焦邮箱；合法提交写 localStorage、显示 SL-2026-NNNN、清空表单，刷新后编号续增",
+        "en": "Demo form: empty submit flags all three fields and focuses name; malformed email flags email and focuses it; a valid submit writes localStorage, shows SL-2026-NNNN, clears the form, and numbering continues after reload"
+      },
+      "assertions": [
+        {
+          "kind": "demo_form",
+          "storageKey": "shiftline-demo",
+          "idPattern": "^SL-2026-\\d{4}$",
+          "expectedIds": [
+            "SL-2026-0001",
+            "SL-2026-0002",
+            "SL-2026-0003"
+          ],
+          "emptyErrors": {
+            "name": "Enter your name.",
+            "email": "Enter your work email.",
+            "teamSize": "Choose your team size."
+          },
+          "emailFormatError": "Enter an email like sam@yourvenue.co.uk."
+        }
+      ],
+      "evidence": [
+        "evidence/screenshots/demo-errors-1440.png",
+        "evidence/screenshots/demo-success-1440.png",
+        "evidence/checks-results.json (F5 details)"
+      ]
+    },
+    {
+      "id": "Q1",
+      "category": "quantitative",
+      "type": "yes_no",
+      "title": {
+        "zh": "npm run build 退出码 0，产出 dist/index.html 与带 hash 的 JS/CSS 资产",
+        "en": "npm run build exits 0 and produces dist/index.html plus hashed JS/CSS assets"
+      },
+      "assertions": [
+        {
+          "kind": "build_exit_code",
+          "command": "npm run build",
+          "expectedExit": 0,
+          "expectedOutput": [
+            "tsc --noEmit",
+            "vite build",
+            "built in"
+          ],
+          "expectedFiles": [
+            "dist/index.html",
+            "dist/assets/*.js",
+            "dist/assets/*.css"
+          ]
+        }
+      ],
+      "evidence": [
+        "evidence/build.log"
+      ]
+    },
+    {
+      "id": "Q2",
+      "category": "quantitative",
+      "type": "yes_no",
+      "title": {
+        "zh": "全部检查流程中浏览器控制台 0 条 error、0 条 pageerror、0 条失败请求",
+        "en": "Zero console errors, page errors and failed requests across every check flow"
+      },
+      "assertions": [
+        {
+          "kind": "console_clean",
+          "expectedConsoleErrors": 0,
+          "expectedPageErrors": 0,
+          "expectedFailedRequests": 0
+        }
+      ],
+      "evidence": [
+        "evidence/checks-results.json (Q2 details)"
+      ]
+    },
+    {
+      "id": "Q3",
+      "category": "quantitative",
+      "type": "yes_no",
+      "title": {
+        "zh": "Lighthouse 移动端预设：性能 ≥ 90、CLS < 0.1、LCP < 2.5 s",
+        "en": "Lighthouse mobile preset: performance >= 90, CLS < 0.1, LCP < 2.5 s"
+      },
+      "assertions": [
+        {
+          "kind": "lighthouse_thresholds",
+          "source": "evidence/lighthouse-mobile.json",
+          "minPerformanceScore": 90,
+          "maxCls": 0.1,
+          "maxLcpMs": 2500,
+          "regenerate": "cd reference && npm run check:lighthouse",
+          "maxAttempts": 3,
+          "selection": "first passing attempt, else the highest performance score; every attempt is listed in attempts[]"
+        }
+      ],
+      "evidence": [
+        "evidence/lighthouse-mobile.json"
+      ]
+    },
+    {
+      "id": "Q4",
+      "category": "quantitative",
+      "type": "yes_no",
+      "title": {
+        "zh": "首屏 JS gzip ≤ 140 KB，产物不含 react/vue/svelte/astro/solid/lit/preact/alpine/mithril/angular/qwik/ember/aurelia/backbone 运行时",
+        "en": "First-screen JS is <= 140 KB gzipped and the bundle contains none of the listed UI runtimes"
+      },
+      "assertions": [
+        {
+          "kind": "bundle_budget",
+          "maxGzipBytes": 143360,
+          "maxGzipLabel": "140 KB",
+          "scan": "scripts and modulepreload links referenced by dist/index.html",
+          "forbiddenRuntimes": [
+            "react",
+            "vue",
+            "svelte",
+            "astro",
+            "solid",
+            "lit",
+            "preact",
+            "alpine",
+            "mithril",
+            "angular",
+            "qwik",
+            "ember",
+            "aurelia",
+            "backbone"
+          ],
+          "forbiddenPatterns": {
+            "react": "react-dom|ReactDOM|__REACT_DEVTOOLS|react\\.createElement",
+            "vue": "__VUE_|Vue\\.createApp|vue-router",
+            "svelte": "svelte/internal|__svelte",
+            "astro": "astro-island|Astro\\.",
+            "solid": "solid-js|createSignal",
+            "lit": "lit-html|lit-element|LitElement",
+            "preact": "preact/|Preact",
+            "alpine": "x-data=|Alpine\\.start",
+            "mithril": "mithril",
+            "angular": "@angular/|ng-version",
+            "qwik": "qwik/|Qwik",
+            "ember": "ember-source|Ember\\.VERSION|Ember\\.ENV|window\\.Ember|Ember\\.Application",
+            "aurelia": "aurelia",
+            "backbone": "Backbone\\."
+          }
+        }
+      ],
+      "evidence": [
+        "evidence/checks-results.json (Q4 details)"
+      ]
+    },
+    {
+      "id": "Q5",
+      "category": "quantitative",
+      "type": "yes_no",
+      "title": {
+        "zh": "对比表恰 6 行 × 3 套餐且每格为 ✓/—；checks.json 可逐条执行并输出 pass/fail 与失败原因",
+        "en": "Comparison table has exactly 6 rows x 3 plan cells, each check mark is check or dash; checks.json runs each condition and reports pass/fail with a reason"
+      },
+      "assertions": [
+        {
+          "kind": "comparison_table",
+          "expectedRows": 6,
+          "expectedPlanCellsPerRow": 3,
+          "allowedCellText": [
+            "✓",
+            "—"
+          ],
+          "expectedHeaders": [
+            "Feature",
+            "Starter",
+            "Team",
+            "Venue"
+          ]
+        },
+        {
+          "kind": "checks_json_meta",
+          "expectedConditions": 15,
+          "expectedPerCategory": {
+            "visual": 5,
+            "functional": 5,
+            "quantitative": 5
+          },
+          "requiredFields": [
+            "id",
+            "category",
+            "type",
+            "title",
+            "assertions",
+            "evidence"
+          ],
+          "output": "evidence/checks-results.json + evidence/check-log.txt, one PASS/FAIL line per condition with a failure reason"
+        }
+      ],
+      "evidence": [
+        "evidence/checks-results.json",
+        "evidence/check-log.txt"
+      ]
+    }
+  ]
+}

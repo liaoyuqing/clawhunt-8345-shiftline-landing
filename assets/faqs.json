@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "device",
+      "q": "Does Shiftline work on a phone as well as a laptop?",
+      "a": "Shiftline runs in any modern browser. Staff open their rota and swap requests from a phone link; managers plan the week on a laptop or tablet. There is nothing to install."
+    },
+    {
+      "id": "import",
+      "q": "Can I bring over my current spreadsheet rota?",
+      "a": "Yes. Start from a CSV export of your current rota, or build your first week with the drag-and-drop builder and copy it forward. Import is included in onboarding on every plan."
+    },
+    {
+      "id": "swap",
+      "q": "What happens when someone asks for a shift swap?",
+      "a": "The request lands in the swap inbox. A manager approves or declines it, the rota and labour cost update straight away, and the change is logged against the shift."
+    },
+    {
+      "id": "cost",
+      "q": "How is labour cost worked out?",
+      "a": "Shiftline adds scheduled hours multiplied by hourly wage for every published shift, then compares that total with your forecast sales for the same period. Wage rates are set once per staff member."
+    },
+    {
+      "id": "payments",
+      "q": "Does Shiftline take card payments or run payroll?",
+      "a": "No. Shiftline plans rotas, tracks labour cost and exports payroll CSV files. It does not process payments or run payroll; your existing payroll provider still does that."
+    }
+  ]
+}

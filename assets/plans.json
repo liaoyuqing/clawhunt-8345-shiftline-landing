@@ -1,0 +1,53 @@
+{
+  "currency": "GBP",
+  "symbol": "£",
+  "billingNote": "Annual billing is charged once a year at ten times the monthly price.",
+  "plans": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "monthly": 24,
+      "annualPerMonth": 20,
+      "annualTotal": 240,
+      "blurb": "For one venue with a small team getting its rota off the spreadsheet.",
+      "staffRange": "Up to 15 staff",
+      "highlights": [
+        "One venue",
+        "Drag-and-drop rota builder",
+        "Shift-swap inbox",
+        "Payroll CSV export"
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "monthly": 60,
+      "annualPerMonth": 50,
+      "annualTotal": 600,
+      "featured": true,
+      "blurb": "For busy restaurants and guesthouses that plan every week by hand.",
+      "staffRange": "Up to 40 staff",
+      "highlights": [
+        "One venue",
+        "Live labour cost tracker",
+        "Swap approvals with a change log",
+        "Payroll CSV export"
+      ]
+    },
+    {
+      "id": "venue",
+      "name": "Venue",
+      "monthly": 120,
+      "annualPerMonth": 100,
+      "annualTotal": 1200,
+      "blurb": "For hotels and larger sites that need every department on one rota.",
+      "staffRange": "Up to 100 staff",
+      "highlights": [
+        "Up to three departments",
+        "Live labour cost tracker",
+        "Labour budget alerts by shift",
+        "Payroll CSV export"
+      ]
+    }
+  ]
+}
